@@ -1,0 +1,18 @@
+name: Keep kotick-server awake
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping server
+        run: |
+          curl -sS -m 90 -A "KotickKeepAlive" https://kotick-server.onrender.com/api/version || true
